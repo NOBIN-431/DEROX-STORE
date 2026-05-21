@@ -1,0 +1,25 @@
+project_id = "hbealnrpkldkwownqswm"
+
+[functions.assign-keys]
+verify_jwt = false
+
+[functions.sync-sheets]
+verify_jwt = false
+
+[functions.uddoktapay]
+verify_jwt = false
+
+[functions.send-key]
+verify_jwt = false
+
+[functions.rupantorpay]
+verify_jwt = false
+
+[functions.rupantorpay-webhook]
+verify_jwt = false
+
+[functions.exchange-rates]
+verify_jwt = false
+
+[functions.discord-review-webhook]
+verify_jwt = false

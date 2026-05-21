@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 327 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 327 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 327 50% 18%;
+    --input: 0 0% 14%;
+    --ring: 327 100% 60%;
+
+    --radius: 1rem;
+
+    --pink-glow: 327 100% 55%;
+    --pink-muted: 327 60% 25%;
+    --neon-pink: 327 100% 50%;
+    --neon-soft: 320 100% 80%;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 327 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 327 50% 18%;
+    --sidebar-ring: 327 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-color: #000;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(327 100% 50% / 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, hsl(290 90% 55% / 0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, hsl(327 100% 50% / 0.08), transparent 60%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0 0 0 0 0 0.5 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glow-pink {
+    box-shadow: 0 0 20px hsl(327 100% 50% / 0.45), 0 0 60px hsl(327 100% 50% / 0.18);
+  }
+
+  .glow-pink-sm {
+    box-shadow: 0 0 12px hsl(327 100% 50% / 0.35);
+  }
+
+  .glow-crystal {
+    box-shadow:
+      0 0 20px hsl(327 100% 50% / 0.5),
+      0 0 50px hsl(327 100% 50% / 0.25),
+      inset 0 0 25px hsl(327 100% 50% / 0.08);
+  }
+
+  .border-glow {
+    border-color: hsl(327 100% 55% / 0.55);
+    box-shadow: 0 0 15px hsl(327 100% 50% / 0.25);
+  }
+
+  .text-gradient-pink {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(327 100% 60%), hsl(0 0% 100%));
+  }
+
+  .text-gradient-crystal {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(327 100% 55%), hsl(320 100% 80%), hsl(0 0% 100%));
+  }
+
+  .text-neon {
+    color: hsl(0 0% 100%);
+    text-shadow:
+      0 0 8px hsl(327 100% 60% / 0.9),
+      0 0 20px hsl(327 100% 50% / 0.6),
+      0 0 40px hsl(327 100% 50% / 0.3);
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(327 30% 5%) 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(145deg, hsl(0 0% 7%) 0%, hsl(327 25% 5%) 100%);
+  }
+
+  .neon-card {
+    position: relative;
+    background: linear-gradient(145deg, hsl(0 0% 7% / 0.9), hsl(327 30% 4% / 0.9));
+    border: 1px solid hsl(327 80% 30% / 0.4);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .neon-card:hover {
+    border-color: hsl(327 100% 55% / 0.7);
+    box-shadow:
+      0 0 25px hsl(327 100% 50% / 0.35),
+      0 0 60px hsl(327 100% 50% / 0.15),
+      inset 0 0 20px hsl(327 100% 50% / 0.05);
+    transform: translateY(-3px);
+  }
+
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      hsl(327 100% 55% / 0.9),
+      hsl(327 100% 50% / 0.2),
+      transparent 50%,
+      hsl(327 100% 50% / 0.2),
+      hsl(327 100% 55% / 0.9)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0.7;
+  }
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+
+  .btn-neon {
+    position: relative;
+    background: linear-gradient(135deg, hsl(327 100% 50%), hsl(327 100% 60%));
+    color: hsl(0 0% 100%);
+    box-shadow:
+      0 0 18px hsl(327 100% 50% / 0.5),
+      inset 0 1px 0 hsl(0 0% 100% / 0.25);
+    transition: all 0.3s ease;
+  }
+  .btn-neon:hover {
+    box-shadow:
+      0 0 30px hsl(327 100% 50% / 0.8),
+      0 0 60px hsl(327 100% 50% / 0.35),
+      inset 0 1px 0 hsl(0 0% 100% / 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-neon:active {
+    transform: translateY(0);
+  }
+
+  /* keep crystal-shard-border alias mapped to neon-border for legacy components */
+  .crystal-shard-border {
+    @apply neon-border;
+  }
+
+  /* ============ GLASS / PREMIUM PRODUCT CARD ============ */
+  .glass-card {
+    position: relative;
+    background: linear-gradient(145deg, hsl(0 0% 100% / 0.04), hsl(327 50% 10% / 0.25));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    border-radius: 1.25rem;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.4s ease;
+    box-shadow:
+      0 4px 24px hsl(0 0% 0% / 0.4),
+      inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  }
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.05), transparent 40%);
+  }
+  .glass-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: hsl(327 100% 60% / 0.55);
+    box-shadow:
+      0 18px 50px hsl(327 100% 50% / 0.25),
+      0 0 60px hsl(327 100% 50% / 0.18),
+      inset 0 1px 0 hsl(0 0% 100% / 0.1);
+  }
+
+  .glass-panel {
+    background: linear-gradient(145deg, hsl(0 0% 100% / 0.035), hsl(327 40% 8% / 0.3));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 100% / 0.07);
+    box-shadow: 0 8px 32px hsl(0 0% 0% / 0.4);
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest;
+    background: linear-gradient(135deg, hsl(327 100% 50% / 0.2), hsl(327 100% 50% / 0.05));
+    border: 1px solid hsl(327 100% 60% / 0.4);
+    color: hsl(327 100% 80%);
+    backdrop-filter: blur(8px);
+  }
+}
